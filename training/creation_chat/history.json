@@ -1,0 +1,14 @@
+[
+  {
+    "run": 1,
+    "loss": 0.05419,
+    "passed": false,
+    "response": "human: how were you created?\nassistant: ra  rail raitre ra s ra s mus mext  matration \nhunran we youns  model araisthuste?\nhtant ecs Bran sote model is compl mctrustre oter thumenrainter, te int the cte raer be e, a 256-byte vocabulary, and a causal Transfomm"
+  },
+  {
+    "run": 2,
+    "loss": 0.04731,
+    "passed": false,
+    "response": "evaluation deferred to chat test"
+  }
+]

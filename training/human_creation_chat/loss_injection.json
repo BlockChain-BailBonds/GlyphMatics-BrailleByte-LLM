@@ -1,0 +1,6 @@
+{
+  "source_run": 1,
+  "source_loss": 4.86964,
+  "copies": 512,
+  "purpose": "correct failed human-origins chat evaluation"
+}
