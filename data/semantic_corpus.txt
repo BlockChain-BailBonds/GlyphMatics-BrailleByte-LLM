@@ -1,0 +1,6 @@
+the cow goes moo
+the dog goes bark
+the cat goes meow
+the bird goes chirp
+the cow makes sound
+the animal makes sound
