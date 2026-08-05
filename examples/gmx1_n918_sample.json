@@ -1,0 +1,79 @@
+{
+  "profile_root": "PERSON:MATTHEW_BLAKE_WARD",
+  "decoder": {
+    "codec": "GM-SEMCODEC-1",
+    "ontology": "N918-ONTOLOGY-1",
+    "glyph_table": "G005-G332-V1",
+    "braillebyte": "BB-SEMANTIC-V2",
+    "grammar": "GM-GRAPH-1"
+  },
+  "ontology": {
+    "entities": [
+      {"id": "PERSON:MATTHEW_BLAKE_WARD", "type": "PERSON"},
+      {"id": "N918:GLYPHMATICS", "type": "PROJECT"},
+      {"id": "N918:BRAILLEBYTE", "type": "PROJECT"},
+      {"id": "N918:SIGILAGI", "type": "PROJECT"}
+    ],
+    "schemas": ["GLYPHMATICS_CORE_V1", "NINE1EIGHT_PROJECT_ONTOLOGY_V1"],
+    "macros": ["NINE1EIGHT_IDEA_EXPANSION"]
+  },
+  "messages": [
+    {
+      "id": "MSG:0001",
+      "timestamp": "2026-08-05",
+      "role": "user",
+      "content": "GlyphMatics targets honest 1,000,000:1 effective operational-memory compression.",
+      "claims": [
+        {
+          "id": "CLM:TARGET_RATIO",
+          "subject": "N918:GLYPHMATICS",
+          "predicate": "TARGET_RATIO",
+          "object": "1000000:1",
+          "kind": "proposal",
+          "confidence": 1.0
+        }
+      ],
+      "objectives": [
+        {"id": "OBJ:CAPSULE", "value": "PAST_CONVERSATION_CORPUS_COMPILATION", "status": "open"}
+      ]
+    },
+    {
+      "id": "MSG:0002",
+      "timestamp": "2026-08-05",
+      "role": "user",
+      "content": "The canonical semantic alphabet is G005 through G332; exact sources remain reachable by SHA-256 provenance.",
+      "claims": [
+        {
+          "id": "CLM:CANON",
+          "subject": "N918:GLYPHMATICS",
+          "predicate": "CANONICAL_GLYPH_RANGE",
+          "object": "G005-G332",
+          "kind": "decision",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ],
+  "validation_suite": [
+    {
+      "id": "VAL:TARGET",
+      "type": "claim_present",
+      "subject": "N918:GLYPHMATICS",
+      "predicate": "TARGET_RATIO",
+      "object": "1000000:1"
+    },
+    {
+      "id": "VAL:CANON",
+      "type": "claim_present",
+      "subject": "N918:GLYPHMATICS",
+      "predicate": "CANONICAL_GLYPH_RANGE",
+      "object": "G005-G332"
+    },
+    {
+      "id": "VAL:OBJECTIVE",
+      "type": "objective_present",
+      "value": "PAST_CONVERSATION_CORPUS_COMPILATION",
+      "status": "open"
+    }
+  ]
+}

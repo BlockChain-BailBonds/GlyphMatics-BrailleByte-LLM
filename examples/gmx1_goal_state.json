@@ -1,0 +1,79 @@
+{
+  "profile_root": "PERSON:MATTHEW_BLAKE_WARD",
+  "decoder": {
+    "codec": "GM-SEMCODEC-1",
+    "ontology": "N918-ONTOLOGY-1",
+    "glyph_table": "G005-G332-V1",
+    "braillebyte": "BB-SEMANTIC-V2",
+    "grammar": "GM-GRAPH-1"
+  },
+  "ontology": {
+    "entities": [
+      {"id": "PERSON:MATTHEW_BLAKE_WARD", "type": "PERSON", "alias": "NINE1EIGHT"},
+      {"id": "ORG:918_TECHNOLOGIES", "type": "ORGANIZATION"},
+      {"id": "N918:GLYPHMATICS", "type": "PROJECT"},
+      {"id": "N918:BRAILLEBYTE", "type": "PROJECT"},
+      {"id": "N918:SIGILAGI", "type": "PROJECT"}
+    ],
+    "schemas": [
+      "GLYPHMATICS_CORE_V1",
+      "BRAILLEBYTE_UNIVERSAL_V2",
+      "NINE1EIGHT_PROJECT_ONTOLOGY_V1"
+    ],
+    "macros": ["NINE1EIGHT_IDEA_EXPANSION"]
+  },
+  "messages": [
+    {
+      "id": "STATE:IDENTITY",
+      "timestamp": "2026-08-05",
+      "role": "user",
+      "content": "The profile root is Matthew Blake Ward, alias Nine1Eight, associated with 918 Technologies.",
+      "claims": [
+        {"id": "CLM:ALIAS", "subject": "PERSON:MATTHEW_BLAKE_WARD", "predicate": "ALIAS", "object": "NINE1EIGHT", "kind": "fact", "confidence": 1.0},
+        {"id": "CLM:ORG", "subject": "PERSON:MATTHEW_BLAKE_WARD", "predicate": "ASSOCIATED_WITH", "object": "ORG:918_TECHNOLOGIES", "kind": "fact", "confidence": 1.0}
+      ]
+    },
+    {
+      "id": "STATE:GLYPHMATICS",
+      "timestamp": "2026-08-05",
+      "role": "user",
+      "content": "GlyphMatics uses BrailleByte and the frozen G005-G332 table to target 1,000,000:1 effective operational-memory compression.",
+      "claims": [
+        {"id": "CLM:TARGET", "subject": "N918:GLYPHMATICS", "predicate": "TARGET_RATIO", "object": "1000000:1", "kind": "proposal", "confidence": 1.0},
+        {"id": "CLM:CANON", "subject": "N918:GLYPHMATICS", "predicate": "CANONICAL_GLYPH_RANGE", "object": "G005-G332", "kind": "decision", "confidence": 1.0},
+        {"id": "CLM:BYTE", "subject": "N918:GLYPHMATICS", "predicate": "USES", "object": "N918:BRAILLEBYTE", "kind": "decision", "confidence": 1.0},
+        {"id": "CLM:OLD145", "subject": "N918:GLYPHMATICS", "predicate": "ALPHABET_SIZE", "object": 333, "kind": "supersession", "confidence": 1.0, "supersedes": "PROPOSAL:145"}
+      ],
+      "objectives": [
+        {"id": "OBJ:MILLION", "value": "ACHIEVE_DEFENSIBLE_1000000_TO_1", "status": "active"},
+        {"id": "OBJ:CORPUS", "value": "PAST_CONVERSATION_CORPUS_COMPILATION", "status": "active"}
+      ]
+    },
+    {
+      "id": "STATE:30B",
+      "timestamp": "2026-08-05",
+      "role": "assistant",
+      "content": "The native Glyphmatics BrailleByte architecture contains exactly 29,991,836,160 parameters; trained native weights are not yet claimed.",
+      "claims": [
+        {"id": "CLM:30B", "subject": "N918:GLYPHMATICS_30B", "predicate": "PARAMETERS", "object": 29991836160, "kind": "fact", "confidence": 1.0},
+        {"id": "CLM:NO_WEIGHTS", "subject": "N918:GLYPHMATICS_30B", "predicate": "TRAINED_NATIVE_WEIGHTS", "object": false, "kind": "fact", "confidence": 1.0}
+      ],
+      "literals": [
+        {"type": "LIT_INT", "value": "29991836160", "source_message_id": "STATE:30B"}
+      ]
+    }
+  ],
+  "validation_suite": [
+    {"id": "VAL:ALIAS", "type": "claim_present", "subject": "PERSON:MATTHEW_BLAKE_WARD", "predicate": "ALIAS", "object": "NINE1EIGHT"},
+    {"id": "VAL:TARGET", "type": "claim_present", "subject": "N918:GLYPHMATICS", "predicate": "TARGET_RATIO", "object": "1000000:1"},
+    {"id": "VAL:CANON", "type": "claim_present", "subject": "N918:GLYPHMATICS", "predicate": "CANONICAL_GLYPH_RANGE", "object": "G005-G332"},
+    {"id": "VAL:RELATION", "type": "claim_present", "subject": "N918:GLYPHMATICS", "predicate": "USES", "object": "N918:BRAILLEBYTE"},
+    {"id": "VAL:PARAMETERS", "type": "claim_present", "subject": "N918:GLYPHMATICS_30B", "predicate": "PARAMETERS", "object": 29991836160},
+    {"id": "VAL:NO_FALSE_WEIGHTS", "type": "claim_present", "subject": "N918:GLYPHMATICS_30B", "predicate": "TRAINED_NATIVE_WEIGHTS", "object": false},
+    {"id": "VAL:NO_FALSE_SCORE", "type": "claim_absent", "subject": "N918:GLYPHMATICS", "predicate": "MEASURED_STANDALONE_RATIO", "object": "1000000:1"},
+    {"id": "VAL:OBJECTIVE", "type": "objective_present", "value": "ACHIEVE_DEFENSIBLE_1000000_TO_1", "status": "active"},
+    {"id": "VAL:SUPERSESSION", "type": "operation_present", "operation": "SUPERSEDE"},
+    {"id": "VAL:PROPOSAL", "type": "operation_present", "operation": "PROPOSE"},
+    {"id": "VAL:LITERAL", "type": "literal_present", "literal_type": "LIT_INT", "value": "29991836160"}
+  ]
+}

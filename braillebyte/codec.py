@@ -40,7 +40,7 @@ class EncodingResult:
 
 
 class BrailleByteCodec:
-    def __init__(self, dictionary_path: str | Path | None = None) -> None:
+    def __init__(self, dictionary_path: str | Path | None = None, literal_fallback: bool = False) -> None:
         if dictionary_path is None:
             dictionary_path = Path(__file__).resolve().parents[1] / "data" / "dot_dictionary.json"
         with Path(dictionary_path).open("r", encoding="utf-8") as handle:
@@ -60,6 +60,7 @@ class BrailleByteCodec:
         self.lexicon = {str(k): tuple(int(v) for v in values) for k, values in data["lexicon"].items()}
         self.patterns = {str(k): tuple(int(v) for v in values) for k, values in data["patterns"].items()}
         self._phrases = sorted(self.lexicon, key=lambda p: (-len(p.split()), -len(p)))
+        self.literal_fallback = literal_fallback
 
     @staticmethod
     def normalize(text: str) -> str:
@@ -126,13 +127,37 @@ class BrailleByteCodec:
                     matched = True
                     break
             if not matched:
-                values.append(4)
+                if self.literal_fallback:
+                    literal = words[index].encode("utf-8")
+                    if len(literal) > 255:
+                        raise ValueError("literal fallback word exceeds 255 UTF-8 bytes")
+                    values.extend((240, len(literal), *literal))
+                else:
+                    values.append(4)
                 index += 1
         values.append(2)
         return tuple(values)
 
     def decode_tokens(self, values: Sequence[int]) -> tuple[Token, ...]:
         return tuple(self.token_for(int(value)) for value in values)
+
+    def decode_literal_words(self, values: Sequence[int]) -> tuple[str, ...]:
+        """Recover words framed as ``LITERAL, byte-length, UTF-8 bytes``."""
+        words: list[str] = []
+        index = 0
+        while index < len(values):
+            if int(values[index]) != 240:
+                index += 1
+                continue
+            if index + 1 >= len(values):
+                raise ValueError("literal marker is missing its byte length")
+            width = int(values[index + 1])
+            end = index + 2 + width
+            if end > len(values):
+                raise ValueError("literal marker is truncated")
+            words.append(bytes(int(value) for value in values[index + 2:end]).decode("utf-8"))
+            index = end
+        return tuple(words)
 
     def explain(self, text: str) -> list[dict[str, object]]:
         result = self.encode(text)

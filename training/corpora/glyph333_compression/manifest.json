@@ -1,0 +1,6 @@
+{
+  "source": "data/glyph333/canonical_g005_g332.json",
+  "examples": 2434,
+  "glyphs": 328,
+  "objective": "compress multilingual aliases to one canonical G### token"
+}
