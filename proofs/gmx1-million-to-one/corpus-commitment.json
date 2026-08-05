@@ -1,0 +1,9 @@
+{
+  "schema": "glyphmatics.public-corpus-commitment.v1",
+  "corpus_root": "22d71ca8576ded0cf379dc409dfefb49f36ea91f087b9027b8c1a3bd083f421f",
+  "file_count": 187,
+  "raw_archive_bytes": 255174651,
+  "source_paths_redacted": true,
+  "per_file_hashes_redacted": true,
+  "reason": "Public proof does not disclose private conversation metadata or content."
+}

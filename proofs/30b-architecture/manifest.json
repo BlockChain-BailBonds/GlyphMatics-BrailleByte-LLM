@@ -1,0 +1,20 @@
+{
+  "model_name": "Glyphmatics-BrailleByte-30B",
+  "architecture": "dense decoder-only Transformer, GQA, RoPE, RMSNorm, SwiGLU",
+  "status": "architecture-built; weights require distributed pretraining or distillation",
+  "parameters": 29991836160,
+  "parameters_billions_decimal": 29.99183616,
+  "vocabulary": {
+    "size": 256,
+    "unit": "one unsigned byte / one Unicode 8-dot Braille cell",
+    "canonical_glyph_transport": "two cells: 0xE0|page then low byte for G000..G332"
+  },
+  "minimum_weight_storage_bytes": {
+    "fp32": 119967344640,
+    "bf16_or_fp16": 59983672320,
+    "int8": 29991836160,
+    "int4": 14995918080
+  },
+  "meta_parameter_validation": 29991836160,
+  "created_utc": "2026-08-05T05:40:21.756388+00:00"
+}

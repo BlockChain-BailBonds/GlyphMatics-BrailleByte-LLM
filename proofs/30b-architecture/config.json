@@ -1,0 +1,12 @@
+{
+  "vocab_size": 256,
+  "context_length": 8192,
+  "d_model": 6656,
+  "n_heads": 52,
+  "n_kv_heads": 13,
+  "n_layers": 64,
+  "ffn_dim": 17920,
+  "rope_base": 1000000.0,
+  "rms_norm_eps": 1e-05,
+  "dropout": 0.0
+}

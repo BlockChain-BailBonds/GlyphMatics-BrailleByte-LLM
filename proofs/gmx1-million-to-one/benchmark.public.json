@@ -1,0 +1,92 @@
+{
+  "raw_archive_bytes": 255174651,
+  "incremental_payload_bytes": 78,
+  "payload_ratio": 3271469.8846153845,
+  "decoder": {
+    "name": "N918-GMX1-PUBLIC-DECODER-1",
+    "bundle_bytes": 78337,
+    "python_stdlib_bytes": 126447829,
+    "complete_declared_bytes": 126526166,
+    "sha256": "30b352d5f6331cc94bfa4ecbe9062ab2f24961eb6c454f855922850d13c4c2ca"
+  },
+  "standalone_ratio": 2.016772512428331,
+  "amortized_corpora": 1000,
+  "amortized_ratio": 2015.5312345724863,
+  "semantic_task_chronology_adversarial_recovery": {
+    "tests": [
+      {
+        "id": "VAL:ALIAS",
+        "type": "claim_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:TARGET",
+        "type": "claim_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:CANON",
+        "type": "claim_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:RELATION",
+        "type": "claim_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:PARAMETERS",
+        "type": "claim_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:NO_FALSE_WEIGHTS",
+        "type": "claim_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:NO_FALSE_SCORE",
+        "type": "claim_absent",
+        "passed": true
+      },
+      {
+        "id": "VAL:OBJECTIVE",
+        "type": "objective_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:SUPERSESSION",
+        "type": "operation_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:PROPOSAL",
+        "type": "operation_present",
+        "passed": true
+      },
+      {
+        "id": "VAL:LITERAL",
+        "type": "literal_present",
+        "passed": true
+      }
+    ],
+    "passed": 11,
+    "total": 11,
+    "recovery_rate": 1.0
+  },
+  "provenance": {
+    "complete": true,
+    "file_count": 187,
+    "cold_store_bytes": 255174651,
+    "corpus_root": "22d71ca8576ded0cf379dc409dfefb49f36ea91f087b9027b8c1a3bd083f421f",
+    "blobs_verified": true
+  },
+  "exact_recovery_from_operational_capsule": false,
+  "exact_sources_reachable_in_cold_store": true,
+  "qualified_effective_million_to_one": true,
+  "claim_scope": "operational memory with shared decoder; not a miniature transcript",
+  "proof_scope": "effective operational-memory payload with shared decoder",
+  "public_decoder_excludes_private_memory_registry": true,
+  "raw_conversation_blobs_published": false,
+  "public_reverification_boundary": "The public package verifies capsule/decoder structure, metrics, and commitments. Full provenance rehashing requires the private cold-store blobs."
+}
