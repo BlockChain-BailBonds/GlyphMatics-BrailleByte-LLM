@@ -1,0 +1,55 @@
+{
+  "format": "918.compute-alphabet",
+  "version": 1,
+  "entry": "Β8",
+  "definitions": {
+    "Β0": {
+      "kind": "expr",
+      "source": "(λ (ξ) [])",
+      "meta": {}
+    },
+    "Β1": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 1) (cons 0 (Β0 ξ)) (cons 1 (Β0 (- ξ 1)))))",
+      "meta": {}
+    },
+    "Β2": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 2) (cons 0 (Β1 ξ)) (cons 1 (Β1 (- ξ 2)))))",
+      "meta": {}
+    },
+    "Β3": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 4) (cons 0 (Β2 ξ)) (cons 1 (Β2 (- ξ 4)))))",
+      "meta": {}
+    },
+    "Β4": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 8) (cons 0 (Β3 ξ)) (cons 1 (Β3 (- ξ 8)))))",
+      "meta": {}
+    },
+    "Β5": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 16) (cons 0 (Β4 ξ)) (cons 1 (Β4 (- ξ 16)))))",
+      "meta": {}
+    },
+    "Β6": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 32) (cons 0 (Β5 ξ)) (cons 1 (Β5 (- ξ 32)))))",
+      "meta": {}
+    },
+    "Β7": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 64) (cons 0 (Β6 ξ)) (cons 1 (Β6 (- ξ 64)))))",
+      "meta": {}
+    },
+    "Β8": {
+      "kind": "expr",
+      "source": "(λ (ξ) (? (< ξ 128) (cons 0 (Β7 ξ)) (cons 1 (Β7 (- ξ 128)))))",
+      "meta": {}
+    }
+  },
+  "meta": {
+    "project": "GlyphMatics-BrailleByte-LLM"
+  }
+}
